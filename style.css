@@ -47,12 +47,14 @@ h2 {
 .description {
     font-size: 16px;
     margin: 10px 0;
+    text-shadow: -0.1rem 0.1rem #e7ccec;
 }
 
 .price {
     font-size: 20px;
     font-weight: bold;
     margin-top: 10px;
+    text-shadow: -0.1rem 0.1rem #e6eeef;
 }
 
 .add-to-cart {
