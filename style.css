@@ -1,6 +1,15 @@
 img {
-    display: flex;
     width: 350px;
+}
+
+.centrage {
+    text-align: center;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .loader {

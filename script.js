@@ -16,7 +16,7 @@ async function fetchProducts() {
 
     createElement("h2", product.title, "body");
     createElement("p1", product.description, "body");
-    createElement("p", product.category, "body");
+    createElement("p", product.price, "body");
 }
 
 fetchProducts();
