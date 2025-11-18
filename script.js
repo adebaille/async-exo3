@@ -1,22 +1,29 @@
-function createElement(element, content, tag){
-    const descriptionElement = document.createElement(element);
-    descriptionElement.textContent = content;
-    document.querySelector(tag).appendChild(descriptionElement);
+function addText(tag, content, parentSelector, className = "") {
+    const element = document.createElement(tag);
+    element.textContent = content;
+    if (className) element.classList.add(className);
+    document.querySelector(parentSelector).appendChild(element);
 }
 
-document.querySelector("span").style.display = "none";
-
-async function fetchProducts() {
-    document.querySelector("span").style.display = "inherit";
+async function fetchProduct() {
+    const loader = document.querySelector(".loader");
+    loader.style.display = "block";
 
     const response = await fetch("https://corsproxy.io/?url=https://dummyjson.com/products/1");
     const product = await response.json();
 
-    document.querySelector("span").style.display = "none";
+    loader.style.display = "none";
 
-    createElement("h2", product.title, "body");
-    createElement("p1", product.description, "body");
-    createElement("p", product.price, "body");
+    addText("h2", product.title, ".product-info");
+    addText("p", product.description, ".product-info", "description");
+    addText("p", product.price + " €", ".product-info", "price");
 }
 
-fetchProducts();
+fetchProduct();
+
+let cartCount = 0;
+
+document.querySelector(".add-to-cart").addEventListener("click", () => {
+    cartCount++;
+    document.getElementById("cart-count").textContent = cartCount;
+});

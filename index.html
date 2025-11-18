@@ -3,12 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Produit</title>
+    <link rel="stylesheet" href="style.css">
     <script defer src="script.js"></script>
-    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="centrage"><img src="mascara.jpeg" alt="…" /></div>
-    <span class="loader"></span>
+    <div class="cart">
+    🛒 <span id="cart-count">0</span> produit(s)
+</div>
+    <div class="product-card">
+        <div class="image-container">
+            <img src="mascara.jpeg" alt="Produit" />
+        </div>
+
+        <span class="loader"></span>
+
+        <div class="product-info">
+            <button class="add-to-cart">Ajouter au panier</button>
+        </div>
+    </div>
 </body>
 </html>
